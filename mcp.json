@@ -1,9 +1,9 @@
 {
   "manifest_version": "0.3",
   "name": "mathtalking",
-  "version": "2.6.0",
+  "version": "2.7.0",
   "display_name": "MathTalking — Interactive Math Graphs & 3D Scenes",
-  "description": "MCP server for interactive math graphing, 3D scene building, and presentations. Plot functions (explicit, implicit, parametric, polar), build 3D scenes from 11 mesh shapes + 36 compound presets + mathematical surfaces z=f(x,y), and create slideshows. Returns interactive URLs with inline PNG thumbnails. Mathematically precise, not AI-generated. Zero install, browser-native.",
+  "description": "MCP server for interactive math graphing, 3D scene building, and presentations. Plot functions (explicit, implicit, parametric, polar), build 3D scenes from 11 mesh shapes + 36 compound presets + mathematical surfaces z=f(x,y), and create slideshows. Returns interactive URLs with inline PNG thumbnails. Mathematically precise, not AI-generated. With a MathTalking Pro token: a 3D part solver that turns a drawing photo into a part model, engine-drawn views and CAD files (STL, STEP via CadQuery, DXF). Zero install, browser-native.",
   "author": {
     "name": "MathTalking",
     "url": "https://mathtalking.com"
@@ -14,10 +14,24 @@
     "url": "https://github.com/architectds/mathgraphs-mcp"
   },
   "keywords": [
-    "math", "graphing", "visualization", "calculator",
-    "plot", "geometry", "interactive", "education", "STEM",
-    "3D", "three.js", "3D-geometry", "text-to-3D",
-    "slideshow", "presentation"
+    "math",
+    "graphing",
+    "visualization",
+    "calculator",
+    "plot",
+    "geometry",
+    "interactive",
+    "education",
+    "STEM",
+    "3D",
+    "three.js",
+    "3D-geometry",
+    "text-to-3D",
+    "slideshow",
+    "presentation",
+    "CAD",
+    "engineering-drawing",
+    "orthographic-projection"
   ],
   "license": "MIT",
   "server": {
@@ -52,6 +66,22 @@
     {
       "name": "create_show",
       "description": "Bundle multiple plot_graph results into a slideshow. Returns URL to an interactive presentation with prev/next navigation."
+    },
+    {
+      "name": "solve_3d_geometry",
+      "description": "[Pro token required] Turn a photo of a 3D part into an exact part model: an orthographic three-view drawing, an isometric sketch or worksheet, or a photo of a simple object. Returns the part (features in mm, the form export_part and the site's part editor read), its overall size, a picture of its front, top and side views drawn by the drawing engine (compare it with the photo), and a link that opens it in Lyncius Studio, the site's part editor. Send the photo as photo_id (upload first), image_url, or image_base64; at most 1.5 MB, about 2000 px on the long side is plenty. Spends the account's AI credits as the site does. quality \"frontier\" uses one of the account's frontier solves (Pro has 40 a month) and is better on complex drawings; \"standard\" is the default. Heavy call: 25 an hour, 80 a day with export_part. A solve can take one to three minutes."
+    },
+    {
+      "name": "get_photo",
+      "description": "[Pro token required] Show a photo this account sent (by photo_id, kept 7 days), at most 1200 px on the long side. After a solve, anything identifying a person (a name, an ID number, a face) is blacked out. Light call: 60 an hour, 300 a day with zoom_photo."
+    },
+    {
+      "name": "zoom_photo",
+      "description": "[Pro token required] Zoom into part of a photo this account sent, to read small dimensions or check a detail: x, y (top-left corner) and w, h as fractions of the photo (0 to 1). Returns the region enlarged up to 4×, at most 1600 px on the long side, with anything identifying a person blacked out after a solve. Light call."
+    },
+    {
+      "name": "export_part",
+      "description": "[Pro token required] Write a part (the \"part\" object solve_3d_geometry returns, or one you edited: { unit: \"mm\", name?, features }) as a file: part (the site's .part file, opens in Lyncius Studio), svg or dxf (the real-size engineering drawing), stl, obj, glb or 3mf (3D model), blender or cadquery (Python scripts that rebuild it; CadQuery writes STEP), scad (OpenSCAD). Text formats come back as text, binary ones as base64. The engine checks the part first and says what is wrong if it cannot draw it. Heavy call."
     }
   ]
 }

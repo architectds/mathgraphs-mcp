@@ -1,22 +1,36 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.architectds/mathgraphs-mcp",
-  "description": "Math & statistics graphing, computation, visualization, and validation engine",
+  "description": "Math, statistics and 3D graphing engine; with a Pro token, a 3D part solver and CAD files",
   "repository": {
     "url": "https://github.com/architectds/mathgraphs-mcp",
     "source": "github"
   },
-  "version": "2.6.0",
+  "version": "2.7.0",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "mathgraphs-mcp",
-      "version": "2.6.0",
+      "version": "2.7.0",
       "transport": {
         "type": "streamable-http",
         "url": "https://mathtalking.com/api/mcp"
       },
       "environmentVariables": []
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mathtalking.com/api/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Optional: Bearer mt_live_… (a MathTalking Pro token, https://mathtalking.com/profile#mcp) for the Pro tools. The free tools need none.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
     }
   ]
 }

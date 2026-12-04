@@ -33,6 +33,18 @@ Content-Type: application/json
 
 Standard JSON-RPC 2.0 over Streamable HTTP.
 
+### Pro tools (with a token)
+
+MathTalking Pro ($3.99 a month) adds four tools for 3D parts and CAD files on the same endpoint. Make a token on your [profile page](https://mathtalking.com/profile#mcp) (shown once), keep it in an environment variable, and send it as a header:
+
+```bash
+export MATHTALKING_TOKEN=mt_live_…
+claude mcp add --transport http mathtalking https://mathtalking.com/api/mcp --header "Authorization: Bearer $MATHTALKING_TOKEN"
+codex mcp add mathtalking --url https://mathtalking.com/api/mcp --bearer-token-env-var MATHTALKING_TOKEN
+```
+
+Cursor (`~/.cursor/mcp.json`) and Gemini CLI (`~/.gemini/settings.json`) take the same URL (Gemini: `httpUrl`) with `"headers": { "Authorization": "Bearer mt_live_…" }`. Full setup, limits and privacy: [mathtalking.com/mcp](https://mathtalking.com/mcp). Agents can read the same as JSON with a GET on the endpoint.
+
 ## Tools
 
 ### `plot_graph` — 2D Math Visualization
@@ -182,6 +194,46 @@ Bundle multiple `plot_graph` results into a slideshow. Create each slide with `p
 
 **Returns:** Interactive show URL with prev/next navigation, keyboard controls, and auto-play.
 
+## Pro Tools
+
+Need a Pro token (`Authorization: Bearer mt_live_…`). Listed to everyone in `tools/list`; without a token they answer with how to get one.
+
+### `solve_3d_geometry` — Photo of a Part → Exact 3D Model
+
+A photo of a part — an orthographic three-view drawing, an isometric sketch or worksheet, or a simple object — becomes an exact part model.
+
+**Input:** the photo as `photo_id` (upload first, below), `image_url` (public https) or `image_base64` (for programs); optional `quality` (`standard` | `frontier`) and `locale`.
+
+**Returns:** the part (`{ unit: "mm", name, features }`), its overall size, a PNG of the front, top and side views drawn by the drawing engine (compare it with the photo), a link that opens the part in Lyncius Studio, the site's part editor, and the `photo_id`. Spends the account's AI credits as the site does; `quality: "frontier"` uses one of Pro's 40 frontier solves a month.
+
+**Sending a photo:** an AI model cannot type a photo out, so an agent with a shell uploads the file and passes its id:
+
+```bash
+curl -s https://mathtalking.com/api/mcp/photo \
+  -H "Authorization: Bearer $MATHTALKING_TOKEN" \
+  -H "Content-Type: image/jpeg" --data-binary @drawing.jpg
+# {"photo_id":"3f9c…","mime":"image/jpeg","width":1600,"height":1200,"kept_days":7}
+```
+
+JPEG, PNG or WebP, at most 1.5 MB (about 2000 px on the long side is plenty). Photos are kept 7 days and only your token can read them.
+
+### `get_photo` / `zoom_photo` — Look Again, Zoom In
+
+`get_photo {photo_id}` shows a photo you sent; `zoom_photo {photo_id, x, y, w, h}` (fractions of the photo) enlarges a region up to 4× to read small dimensions. After a solve, anything identifying a person (a name, an ID number, a face) is blacked out.
+
+### `export_part` — Part Files
+
+**Input:** `part` (as `solve_3d_geometry` returns it, or edited), `format`, optional `angle` (`first` | `third`).
+
+**Formats:** `part` (the .part file Lyncius Studio opens), `svg` / `dxf` (real-size engineering drawing), `stl` / `obj` / `glb` / `3mf` (3D model), `blender` / `cadquery` (Python that rebuilds it; CadQuery writes STEP), `scad` (OpenSCAD). Text formats come back as text, binary ones as base64.
+
+### Limits
+
+| Calls | Per hour | Per day |
+|---|---|---|
+| Heavy: `solve_3d_geometry`, `export_part` | 25 | 80 |
+| Light: `get_photo`, `zoom_photo`, photo uploads | 60 | 300 |
+
 ## Example Prompts
 
 1. **"Plot x³ - 3x + 1 and show me its roots and extrema"** → Interactive graph with computed roots (x ≈ -1.88, 0.35, 1.53) and extrema
@@ -197,7 +249,6 @@ Several MathTalking pages are the browser form of a call you can make here. If y
 |---|---|
 | [Quadratic Roots](https://mathtalking.com/math/quadratic-roots-en), [Root Finder](https://mathtalking.com/math/root-finder-en) | `analyze {type: "roots", f}` |
 | [Function Intersection](https://mathtalking.com/math/function-intersection-en) | `analyze {type: "intersect", f, g}` |
-| [Tangent Calculator](https://mathtalking.com/math/tangent-calculator-en) | `analyze {type: "tangent", f, x}` |
 | [Area Between Curves](https://mathtalking.com/math/area-between-curves-en) | `analyze {type: "area_between", f, g, a, b}` |
 | [Arc Length](https://mathtalking.com/math/arc-length-calculator-en) | `analyze {type: "arc_length", f, a, b}` |
 | [Closest Point](https://mathtalking.com/math/closest-point-calculator-en) | `analyze {type: "closest_point", f, px, py}` |
@@ -222,7 +273,7 @@ Statistics pages that need a dataset (histogram, regression, box plot, distribut
 - **Interactive** — zoom, pan, rotate (3D), adjust sliders
 - **Shareable** — permanent URL for every result
 - **Token efficient** — ~500 output tokens vs ~3,000-5,000 for generated code
-- **9 languages** — en, zh, zh-TW, ja, ko, es, fr, de, pt-BR
+- **10 languages** — en, zh, zh-TW, ja, ko, es, fr, de, pt-BR, id
 
 ## Quick Test
 
@@ -242,6 +293,7 @@ curl -X POST https://mathtalking.com/api/mcp \
 
 - **Website:** [mathtalking.com](https://mathtalking.com)
 - **3D Builder:** [mathtalking.com/3d](https://mathtalking.com/3d)
+- **MCP setup (free and Pro):** [mathtalking.com/mcp](https://mathtalking.com/mcp)
 - **Privacy:** [mathtalking.com/privacy](https://mathtalking.com/privacy)
 - **Discord:** [discord.gg/5auPsmxh](https://discord.gg/5auPsmxh)
 - **X:** [@Mathtalking_com](https://x.com/Mathtalking_com)
