@@ -1,6 +1,6 @@
 ---
 name: mathgraphs
-version: 2.1.0
+version: 2.2.0
 description: "Math graphing, 3D scene building with lights and particles, and presentations"
 author: MathTalking
 homepage: https://mathtalking.com
@@ -92,13 +92,14 @@ Bundle multiple plot_graph results into a presentation with prev/next navigation
 
 ### Pro tools (a MathTalking Pro token)
 
-With the header `Authorization: Bearer mt_live_…` (Pro members make one at https://mathtalking.com/profile#mcp):
+With the header `Authorization: Bearer mt_live_…` (Pro members make one at https://mathtalking.com/profile#mcp). No tool calls an AI model: you read the drawing and write the part; the engine draws and checks it.
 
-- `solve_3d_geometry` — a photo of a part (three-view drawing, isometric sketch, simple object) → exact part model in mm, its size, an engine-drawn front/top/side views PNG to compare with the photo, and a Lyncius Studio link. Upload the photo first (`curl -s https://mathtalking.com/api/mcp/photo -H "Authorization: Bearer $MATHTALKING_TOKEN" -H "Content-Type: image/jpeg" --data-binary @drawing.jpg` → `photo_id`) or pass `image_url`; you cannot type a photo out as base64.
-- `get_photo` / `zoom_photo` — look at the sent photo again, or zoom into a region (x, y, w, h fractions) to read small dimensions.
+- `render_part` — draw a part you wrote (`{ unit: "mm", features: [...] }`; the format is in the tool's description): size, front/top/side views PNG, a shaded 3D PNG, Lyncius Studio link.
+- `check_part` — compare the part with the drawing's photo, line by line (the engine's own verifiers): scores per view and an overlay (green agrees, red drawn but not in the part, blue in the part but not drawn). Fix and check again. Upload the photo first (`curl -s https://mathtalking.com/api/mcp/photo -H "Authorization: Bearer $MATHTALKING_TOKEN" -H "Content-Type: image/jpeg" --data-binary @drawing.jpg` → `photo_id`); you cannot type a photo out as base64.
+- `get_photo` / `zoom_photo` — look at the uploaded photo again, or zoom into a region (x, y, w, h fractions) to read small dimensions.
 - `export_part` — the part as `part`, `svg`, `dxf`, `stl`, `obj`, `glb`, `3mf`, `blender`, `cadquery` (writes STEP) or `scad`.
 
-Limits: heavy (solve, export) 25/hour 80/day; light (photos) 60/hour 300/day. Setup: https://mathtalking.com/mcp
+Limits: heavy (check, export) 25/hour 80/day; light (render, photos) 60/hour 300/day. Setup: https://mathtalking.com/mcp
 
 ## Important
 

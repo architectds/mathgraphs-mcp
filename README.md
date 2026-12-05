@@ -35,7 +35,7 @@ Standard JSON-RPC 2.0 over Streamable HTTP.
 
 ### Pro tools (with a token)
 
-MathTalking Pro ($3.99 a month) adds four tools for 3D parts and CAD files on the same endpoint. Make a token on your [profile page](https://mathtalking.com/profile#mcp) (shown once), keep it in an environment variable, and send it as a header:
+MathTalking Pro ($3.99 a month) adds five engine tools for 3D parts and CAD files on the same endpoint; your own AI does the thinking. Make a token on your [profile page](https://mathtalking.com/profile#mcp) (shown once), keep it in an environment variable, and send it as a header:
 
 ```bash
 export MATHTALKING_TOKEN=mt_live_…
@@ -196,15 +196,19 @@ Bundle multiple `plot_graph` results into a slideshow. Create each slide with `p
 
 ## Pro Tools
 
-Need a Pro token (`Authorization: Bearer mt_live_…`). Listed to everyone in `tools/list`; without a token they answer with how to get one.
+Need a Pro token (`Authorization: Bearer mt_live_…`). Listed to everyone in `tools/list`; without a token they answer with how to get one. **No tool here calls an AI model**: your own AI reads the drawing and writes the part; MathTalking's engine draws it, checks it against the photo and writes its files.
 
-### `solve_3d_geometry` — Photo of a Part → Exact 3D Model
+### `render_part` — Draw a Part
 
-A photo of a part — an orthographic three-view drawing, an isometric sketch or worksheet, or a simple object — becomes an exact part model.
+**Input:** `part` (`{ unit: "mm", name?, features: [...] }`: boxes, cylinders, cones, prisms and revolves that add, cut or intersect; the tool's description documents the format with an example), optional `angle` (`first` | `third`).
 
-**Input:** the photo as `photo_id` (upload first, below), `image_url` (public https) or `image_base64` (for programs); optional `quality` (`standard` | `frontier`) and `locale`.
+**Returns:** the part's size, a PNG of its front, top and side views, a second PNG of the part shaded in 3D from two corners (axis arrows marked), and a link that opens it in Lyncius Studio, the site's part editor.
 
-**Returns:** the part (`{ unit: "mm", name, features }`), its overall size, a PNG of the front, top and side views drawn by the drawing engine (compare it with the photo), a link that opens the part in Lyncius Studio, the site's part editor, and the `photo_id`. Spends the account's AI credits as the site does; `quality: "frontier"` uses one of Pro's 40 frontier solves a month.
+### `check_part` — Check a Part Against Its Drawing
+
+**Input:** `part`, `photo_id` (upload first, below), optional `drawing` (`views` for a three-view sheet, the default; `pictorial` for an isometric drawing), `angle`, `side`.
+
+**Returns:** `agrees`, a score per view (f from 0 to 1, lines missing and extra) and an overlay picture: green where part and drawing agree, red drawn lines the part does not explain, blue part lines with no drawn line. The same verifiers the site's own solver runs on its answers. Fix and check again.
 
 **Sending a photo:** an AI model cannot type a photo out, so an agent with a shell uploads the file and passes its id:
 
@@ -212,18 +216,18 @@ A photo of a part — an orthographic three-view drawing, an isometric sketch or
 curl -s https://mathtalking.com/api/mcp/photo \
   -H "Authorization: Bearer $MATHTALKING_TOKEN" \
   -H "Content-Type: image/jpeg" --data-binary @drawing.jpg
-# {"photo_id":"3f9c…","mime":"image/jpeg","width":1600,"height":1200,"kept_days":7}
+# {"photo_id":"3f9c…","mime":"image/jpeg","width":1600,"height":1200,"zoomable":true,"kept_days":7}
 ```
 
-JPEG, PNG or WebP, at most 1.5 MB (about 2000 px on the long side is plenty). Photos are kept 7 days and only your token can read them.
+A baseline JPEG or a PNG, at most 1.5 MB. Photos are kept 7 days, only your token can read them, and their metadata is removed on arrival.
 
 ### `get_photo` / `zoom_photo` — Look Again, Zoom In
 
-`get_photo {photo_id}` shows a photo you sent; `zoom_photo {photo_id, x, y, w, h}` (fractions of the photo) enlarges a region up to 4× to read small dimensions. After a solve, anything identifying a person (a name, an ID number, a face) is blacked out.
+`get_photo {photo_id}` shows a photo you uploaded; `zoom_photo {photo_id, x, y, w, h}` (fractions of the photo) enlarges a region up to 4× to read small dimensions.
 
 ### `export_part` — Part Files
 
-**Input:** `part` (as `solve_3d_geometry` returns it, or edited), `format`, optional `angle` (`first` | `third`).
+**Input:** `part`, `format`, optional `angle`.
 
 **Formats:** `part` (the .part file Lyncius Studio opens), `svg` / `dxf` (real-size engineering drawing), `stl` / `obj` / `glb` / `3mf` (3D model), `blender` / `cadquery` (Python that rebuilds it; CadQuery writes STEP), `scad` (OpenSCAD). Text formats come back as text, binary ones as base64.
 
@@ -231,8 +235,10 @@ JPEG, PNG or WebP, at most 1.5 MB (about 2000 px on the long side is plenty). Ph
 
 | Calls | Per hour | Per day |
 |---|---|---|
-| Heavy: `solve_3d_geometry`, `export_part` | 25 | 80 |
-| Light: `get_photo`, `zoom_photo`, photo uploads | 60 | 300 |
+| Heavy: `check_part`, `export_part` | 25 | 80 |
+| Light: `render_part`, `get_photo`, `zoom_photo`, photo uploads | 60 | 300 |
+
+No AI credits are used. A call with a mistake in its arguments is refused without counting.
 
 ## Example Prompts
 

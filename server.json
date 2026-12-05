@@ -1,17 +1,17 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.architectds/mathgraphs-mcp",
-  "description": "Math, statistics and 3D graphing engine; with a Pro token, a 3D part solver and CAD files",
+  "description": "Math, statistics and 3D graphing engine; with a Pro token, a 3D part engine your AI checks against drawings",
   "repository": {
     "url": "https://github.com/architectds/mathgraphs-mcp",
     "source": "github"
   },
-  "version": "2.7.0",
+  "version": "2.8.0",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "mathgraphs-mcp",
-      "version": "2.7.0",
+      "version": "2.8.0",
       "transport": {
         "type": "streamable-http",
         "url": "https://mathtalking.com/api/mcp"
