@@ -18,6 +18,10 @@ https://mathtalking.com/api/mcp
 
 No account or API key needed.
 
+### Cursor and VS Code
+
+One-click install buttons are on [mathtalking.com/mcp](https://mathtalking.com/mcp) (GitHub does not show editor links). Or add the URL above as a Streamable HTTP server.
+
 ### Claude Code
 
 ```bash
@@ -239,6 +243,14 @@ A baseline JPEG or a PNG, at most 1.5 MB. Photos are kept 7 days, only your toke
 | Light: `render_part`, `get_photo`, `zoom_photo`, photo uploads | 60 | 300 |
 
 No AI credits are used. A call with a mistake in its arguments is refused without counting.
+
+## Workflow Prompts
+
+The server lists three prompts (`prompts/list`, `prompts/get`) that tell your AI how to use the tools for one job:
+
+- `plot_and_analyze` — Graph a function with plot_graph, then get its exact roots, extrema and inflection points with analyze.
+- `net_of_solid` — Make a printable net of a solid with net_generator, with its volume and surface area.
+- `drawing_to_part` — Read a three-view or isometric drawing, write the part, draw it with render_part, check it against the photo with check_part, and write files with export_part. Needs a Pro token.
 
 ## Example Prompts
 

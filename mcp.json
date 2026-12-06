@@ -1,7 +1,7 @@
 {
   "manifest_version": "0.3",
   "name": "mathtalking",
-  "version": "2.8.0",
+  "version": "2.9.0",
   "display_name": "MathTalking — Interactive Math Graphs & 3D Scenes",
   "description": "MCP server for interactive math graphing, 3D scene building, and presentations. Plot functions (explicit, implicit, parametric, polar), build 3D scenes from 11 mesh shapes + 36 compound presets + mathematical surfaces z=f(x,y), and create slideshows. Returns interactive URLs with inline PNG thumbnails. Mathematically precise, not AI-generated. With a MathTalking Pro token: your AI writes a 3D part from a drawing photo and the engine draws it, checks it against the photo line by line and writes CAD files (STL, DXF, STEP via CadQuery), with no AI on our side. Zero install, browser-native.",
   "author": {
@@ -86,6 +86,23 @@
     {
       "name": "export_part",
       "description": "[Pro token required] Write a part as a file, with the drawing engine (no AI): part (the .part file Lyncius Studio opens), svg or dxf (the real-size engineering drawing), stl, obj, glb or 3mf (3D model), blender or cadquery (Python that rebuilds it; CadQuery writes STEP), scad (OpenSCAD). Text formats come back as text, binary ones as base64. The engine checks the part first and says what is wrong if it cannot draw it. A part is { \"unit\": \"mm\", \"name\"?: text, \"features\": [ … up to 40 ] }, built in order: each feature adds material (\"op\": \"add\", the default), removes it (\"cut\") or keeps only what is inside it (\"intersect\"). Axes: x to the right, y up, z away from the viewer (the front view looks along +z, so the front face has the smallest z). Shapes: box { \"shape\": \"box\", \"x\": [x0, x1], \"y\": [y0, y1], \"z\": [z0, z1] }; cylinder { \"shape\": \"cylinder\", \"axis\": \"x\"|\"y\"|\"z\", \"center\": [c1, c2], \"d\": diameter (or \"r\"), \"range\": [from, to] along the axis (a cut may leave range out: through everything) }; cone, as a cylinder with \"d0\" and \"d1\" (or \"r0\", \"r1\") at the two ends of its range; prism { \"shape\": \"prism\", \"axis\", \"profile\": [[p, q], …] (3 to 64 points), \"range\" } (an outline pushed along the axis); revolve { \"shape\": \"revolve\", \"axis\", \"center\": [c1, c2], \"profile\": [[position, radius], …] } (a turned outline). center and profile use the two coordinates across the axis, in this order: axis x → [y, z], axis y → [x, z], axis z → [x, y]. Example: { \"unit\": \"mm\", \"name\": \"L-bracket\", \"features\": [ { \"shape\": \"box\", \"x\": [0, 60], \"y\": [0, 8], \"z\": [0, 40] }, { \"shape\": \"box\", \"x\": [0, 8], \"y\": [0, 50], \"z\": [0, 40] }, { \"shape\": \"cylinder\", \"op\": \"cut\", \"axis\": \"y\", \"center\": [35, 20], \"d\": 10 } ] }. Heavy call, and one of the site's 100 files a day."
+    }
+  ],
+  "prompts": [
+    {
+      "name": "plot_and_analyze",
+      "title": "Plot a function and find its key points",
+      "description": "Graph a function with plot_graph, then get its exact roots, extrema and inflection points with analyze."
+    },
+    {
+      "name": "net_of_solid",
+      "title": "Make the net of a solid",
+      "description": "Make a printable net of a solid with net_generator, with its volume and surface area."
+    },
+    {
+      "name": "drawing_to_part",
+      "title": "Turn an engineering drawing into a checked 3D part (Pro)",
+      "description": "Read a three-view or isometric drawing, write the part, draw it with render_part, check it against the photo with check_part, and write files with export_part. Needs a Pro token."
     }
   ]
 }
