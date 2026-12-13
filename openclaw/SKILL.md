@@ -95,6 +95,7 @@ Bundle multiple plot_graph results into a presentation with prev/next navigation
 With the header `Authorization: Bearer mt_live_…` (Pro members make one at https://mathtalking.com/profile#mcp). No tool calls an AI model: you read the drawing and write the part; the engine draws and checks it.
 
 - `render_part` — draw a part you wrote (`{ unit: "mm", features: [...] }`; the format is in the tool's description): size, front/top/side views PNG, a shaded 3D PNG, Lyncius Studio link.
+- `render_chart` — draw a chart from JSON data (waterfall, gantt, histogram, boxplot, scatter, timeseries, sankey, mekko, radar): a crisp SVG plus a numeric summary, no AI.
 - `check_part` — compare the part with the drawing's photo, line by line (the engine's own verifiers): scores per view and an overlay (green agrees, red drawn but not in the part, blue in the part but not drawn). Fix and check again. Upload the photo first (`curl -s https://mathtalking.com/api/mcp/photo -H "Authorization: Bearer $MATHTALKING_TOKEN" -H "Content-Type: image/jpeg" --data-binary @drawing.jpg` → `photo_id`); you cannot type a photo out as base64.
 - `get_photo` / `zoom_photo` — look at the uploaded photo again, or zoom into a region (x, y, w, h fractions) to read small dimensions.
 - `export_part` — the part as `part`, `svg`, `dxf`, `stl`, `obj`, `glb`, `3mf`, `blender`, `cadquery` (writes STEP) or `scad`.

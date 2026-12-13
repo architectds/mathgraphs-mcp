@@ -208,6 +208,12 @@ Need a Pro token (`Authorization: Bearer mt_live_…`). Listed to everyone in `t
 
 **Returns:** the part's size, a PNG of its front, top and side views, a second PNG of the part shaded in 3D from two corners (axis arrows marked), and a link that opens it in Lyncius Studio, the site's part editor.
 
+### `render_chart` — Draw a Chart From Data
+
+**Input:** `kind` (waterfall, gantt, histogram, boxplot, scatter, timeseries, sankey, mekko, radar), `data` (`{ columns: [...], rows: [[...], ...] }`), optional `params` (which columns play which roles, by header text), `width`, `height`, `theme` (`site` or `publication`), `locale`, `title`.
+
+**Returns:** a crisp standalone SVG of the chart, drawn by MathTalking's chart engine with no AI, plus a numeric summary of the data (counts, min/max/sum/mean per numeric column, and the chart's own stats where the engine computes them).
+
 ### `check_part` — Check a Part Against Its Drawing
 
 **Input:** `part`, `photo_id` (upload first, below), optional `drawing` (`views` for a three-view sheet, the default; `pictorial` for an isometric drawing), `angle`, `side`.
@@ -240,7 +246,7 @@ A baseline JPEG or a PNG, at most 1.5 MB. Photos are kept 7 days, only your toke
 | Calls | Per hour | Per day |
 |---|---|---|
 | Heavy: `check_part`, `export_part` | 25 | 80 |
-| Light: `render_part`, `get_photo`, `zoom_photo`, photo uploads | 60 | 300 |
+| Light: `render_part`, `render_chart`, `get_photo`, `zoom_photo`, photo uploads | 60 | 300 |
 
 No AI credits are used. A call with a mistake in its arguments is refused without counting.
 
