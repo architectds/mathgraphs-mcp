@@ -73,7 +73,7 @@
     },
     {
       "name": "trace_svg",
-      "description": "Turn a picture of a line drawing, diagram, chart, worksheet or technical drawing into an SVG with real lines, curves and text (free, no account). Not for photos of people or landscapes. The picture joins a queue: this returns a job_id at once; then call get_svg with it to receive the SVG, usually within one to three minutes. Send the picture one way: image (a file from the chat), image_url (public https) or image_base64. Pictures sent to this free tool are recorded on our servers for 7 days to improve the service. Tell the user so before sending a picture that looks private."
+      "description": "Turn any picture into an editable SVG: an illustration, icon, photo, diagram, chart, screenshot or technical drawing becomes shapes, colours, lines and text (free, no account; the open-source model Unlimited-SVG). A very busy picture may come back unfinished. The picture joins a queue: this returns a job_id at once; then call get_svg with it to receive the SVG, usually within one to three minutes. Send the picture one way: image (a file from the chat), image_url (public https) or image_base64. Pictures sent to this free tool are recorded on our servers for 7 days to improve the service. Tell the user so before sending a picture that looks private."
     },
     {
       "name": "get_svg",

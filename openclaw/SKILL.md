@@ -64,7 +64,7 @@ Add `plot: true` to get the answer drawn as well — the graph comes back with t
 Read back the elements and viewport of an existing 2D render by ID. Element indices come back in order — pass them to `remove_indices` to modify a graph instead of rebuilding it.
 
 ### `trace_svg` / `get_svg` — Image to SVG
-Turn a picture of a line drawing, diagram, chart or worksheet into an SVG with real lines, curves and text. `trace_svg` takes `image_url` (public https) or `image_base64` and returns a `job_id`; call `get_svg` with it until the SVG is ready (usually one to three minutes). Pictures are recorded for 7 days to improve the service: tell the user before sending one that looks private.
+Turn any picture (illustration, icon, photo, diagram, chart, technical drawing) into an editable SVG of shapes, colours, lines and text. `trace_svg` takes `image_url` (public https) or `image_base64` and returns a `job_id`; call `get_svg` with it until the SVG is ready (usually one to three minutes). Pictures are recorded for 7 days to improve the service: tell the user before sending one that looks private.
 
 ### `net_generator` — Shape Nets, Volume & Surface Area
 Unfold a solid into its printable net and get its volume, surface area, and worked formulas. Also the tool to reach for when only the volume or surface area is wanted.

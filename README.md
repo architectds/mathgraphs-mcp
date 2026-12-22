@@ -200,7 +200,7 @@ Bundle multiple `plot_graph` results into a slideshow. Create each slide with `p
 
 ### `trace_svg` / `get_svg` — Image to SVG
 
-Turn a picture of a line drawing, diagram, chart, worksheet or technical drawing into an SVG with real lines, curves and text. Free, no key. It runs [Unlimited-SVG](https://huggingface.co/baidu/Unlimited-SVG), an open-source model, on MathTalking's GPU servers. Not for photos of people or landscapes.
+Turn any picture into an editable SVG: an illustration, icon, photo, diagram, chart, screenshot or technical drawing becomes shapes, colours, lines and text. Free, no key. It runs [Unlimited-SVG](https://huggingface.co/baidu/Unlimited-SVG), an open-source model, on MathTalking's GPU servers. A very busy picture may come back unfinished.
 
 **`trace_svg` input**, one of: `image` (a file from the chat, filled in by ChatGPT), `image_url` (public https; JPEG, PNG or WebP, at most 8 MB), `image_base64`. **Returns** a `job_id`: the picture is in a queue.
 
