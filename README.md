@@ -1,4 +1,6 @@
 # mathgraphs-mcp
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-architectds-mathgraphs-mcp-7c888343/badge.svg)](https://www.tensorblock.co/mcp/servers/github-architectds-mathgraphs-mcp-7c888343)
+
 
 **MCP server for image to SVG, interactive math graphing, 3D scene building, and presentations.**
 
