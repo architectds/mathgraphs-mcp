@@ -1,9 +1,9 @@
 {
   "name": "mathgraphs-mcp",
-  "version": "2.10.0",
+  "version": "2.11.0",
   "mcpName": "io.github.architectds/mathgraphs-mcp",
-  "description": "MCP server for interactive math graphing, 3D scene building, and presentations",
-  "keywords": ["mcp", "math", "graphing", "visualization", "3D", "plot", "geometry", "interactive", "CAD", "engineering-drawing"],
+  "description": "MCP server for image to SVG, interactive math graphing, 3D scene building, and presentations",
+  "keywords": ["mcp", "math", "graphing", "visualization", "3D", "plot", "geometry", "interactive", "CAD", "engineering-drawing", "image-to-svg", "png-to-svg", "vectorize", "unlimited-svg"],
   "homepage": "https://mathtalking.com",
   "repository": {
     "type": "git",

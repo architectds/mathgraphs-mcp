@@ -1,9 +1,9 @@
 {
   "manifest_version": "0.3",
   "name": "mathtalking",
-  "version": "2.10.0",
+  "version": "2.11.0",
   "display_name": "MathTalking — Interactive Math Graphs & 3D Scenes",
-  "description": "MCP server for interactive math graphing, 3D scene building, and presentations. Plot functions (explicit, implicit, parametric, polar), build 3D scenes from 11 mesh shapes + 36 compound presets + mathematical surfaces z=f(x,y), and create slideshows. Returns interactive URLs with inline PNG thumbnails. Mathematically precise, not AI-generated. With a MathTalking Pro token: your AI writes a 3D part from a drawing photo and the engine draws it, checks it against the photo line by line and writes CAD files (STL, DXF, STEP via CadQuery), with no AI on our side. Zero install, browser-native.",
+  "description": "MCP server for image to SVG, interactive math graphing, 3D scene building, and presentations. Plot functions (explicit, implicit, parametric, polar), build 3D scenes from 11 mesh shapes + 36 compound presets + mathematical surfaces z=f(x,y), and create slideshows. Returns interactive URLs with inline PNG thumbnails. Mathematically precise, not AI-generated. With a MathTalking Pro token: your AI writes a 3D part from a drawing photo and the engine draws it, checks it against the photo line by line and writes CAD files (STL, DXF, STEP via CadQuery), with no AI on our side. Zero install, browser-native.",
   "author": {
     "name": "MathTalking",
     "url": "https://mathtalking.com"
@@ -31,7 +31,11 @@
     "presentation",
     "CAD",
     "engineering-drawing",
-    "orthographic-projection"
+    "orthographic-projection",
+    "image-to-svg",
+    "png-to-svg",
+    "vectorize",
+    "unlimited-svg"
   ],
   "license": "MIT",
   "server": {
@@ -66,6 +70,14 @@
     {
       "name": "create_show",
       "description": "Bundle multiple plot_graph results into a slideshow. Returns URL to an interactive presentation with prev/next navigation."
+    },
+    {
+      "name": "trace_svg",
+      "description": "Turn a picture of a line drawing, diagram, chart, worksheet or technical drawing into an SVG with real lines, curves and text (free, no account). Not for photos of people or landscapes. The picture joins a queue: this returns a job_id at once; then call get_svg with it to receive the SVG, usually within one to three minutes. Send the picture one way: image (a file from the chat), image_url (public https) or image_base64. Pictures sent to this free tool are recorded on our servers for 7 days to improve the service. Tell the user so before sending a picture that looks private."
+    },
+    {
+      "name": "get_svg",
+      "description": "Get the SVG of a picture sent with trace_svg, by its job_id. It waits up to 24 seconds for it; when the answer says the picture is still in the queue, call it again. A finished SVG is kept for 7 days."
     },
     {
       "name": "render_part",
